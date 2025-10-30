@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPP Pitch Command Center | Best Lawyers</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px 30px;
+            border-bottom: 3px solid #f59e0b;
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            color: #6b7280;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #2563eb;
+        }
+
+        .tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .presentation-preview {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-height: 400px;
+        }
+
+        .slide h2 {
+            color: #1e3c72;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #f59e0b;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            color: #2a5298;
+            font-size: 1.5rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .competitor-list {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .competitor-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .roi-calculator {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .roi-result {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .talk-track {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .objection-box {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .response-box {
+            background: #dcfce7;
+            border-left: 4px solid #16a34a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .metric-highlight {
+            color: #f59e0b;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .slide-number {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .card-header, .tabs, .action-buttons {
+                display: none;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #2563eb;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .slide-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .slide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slide-dot.active {
+            background: #2563eb;
+            transform: scale(1.3);
+        }
+
+        .urgency-badge {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Practice area data with CAC ranges
+        const practiceAreaData = {
+            'Personal Injury': { cac: [2500, 8000], clients: '1-2', color: '#dc2626' },
+            'Family Law': { cac: [2000, 5000], clients: '2-3', color: '#f59e0b' },
+            'Employment Law': { cac: [3000, 7000], clients: '2-3', color: '#8b5cf6' },
+            'Corporate Law': { cac: [5000, 15000], clients: '1-2', color: '#2563eb' },
+            'Estate Planning': { cac: [300, 500], clients: '6-10 (volume)', color: '#10b981' },
+            'Criminal Defense': { cac: [1500, 4000], clients: '2-4', color: '#ef4444' },
+            'Real Estate': { cac: [2000, 6000], clients: '2-3', color: '#06b6d4' },
+            'Intellectual Property': { cac: [4000, 10000], clients: '1-3', color: '#6366f1' }
+        };
+
+        // Metro-specific messaging
+        const metroData = {
+            'New York': { dynamic: 'Extremely competitive, high attorney density', angle: 'In NYC, differentiation is everything. Premier cuts through the noise.' },
+            'Los Angeles': { dynamic: 'High PI market, aggressive marketing, tech-savvy', angle: 'LA clients search online first. 75% never scroll past first results.' },
+            'Chicago': { dynamic: 'Mix of corporate and consumer, strong referral networks', angle: 'Chicago values peer recognition. Best Lawyers + Premier = credibility.' },
+            'Miami': { dynamic: 'Growing market, international clients, high wealth', angle: 'Miami\'s growth creates opportunity. Lock in your position now.' },
+            'Dallas': { dynamic: 'Business-friendly, corporate work, local loyalty', angle: 'Dallas businesses trust Best Lawyers for counsel recommendations.' },
+            'Houston': { dynamic: 'Energy sector dominance, emerging tech', angle: 'Energy sector relies on Best Lawyers for outside counsel.' },
+            'Atlanta': { dynamic: 'Corporate headquarters hub, employment law demand', angle: 'Atlanta\'s corporate growth drives legal demand. Get ahead now.' },
+            'San Francisco': { dynamic: 'Tech industry legal needs, high-value clients', angle: 'SF tech companies use Best Lawyers to find specialized expertise.' },
+            'Boston': { dynamic: 'Academic medical, IP, corporate litigation', angle: 'Boston\'s sophisticated market values peer-recognized expertise.' },
+            'Philadelphia': { dynamic: 'Healthcare law, corporate, strong PI market', angle: 'Philadelphia\'s diverse market rewards strategic visibility.' }
+        };
+
+        function PPPCommandCenter() {
+            const [activeTab, setActiveTab] = useState('setup');
+            const [formData, setFormData] = useState({
+                firmName: '',
+                metro: '',
+                practiceArea: '',
+                numBLRecognitions: '',
+                hasProfileSuite: 'no',
+                firmDA: '',
+                investmentAmount: '15000'
+            });
+            const [presentationGenerated, setPresentationGenerated] = useState(false);
+            const [currentSlide, setCurrentSlide] = useState(0);
+
+            const handleInputChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+            };
+
+            const generatePresentation = () => {
+                if (!formData.firmName || !formData.metro || !formData.practiceArea) {
+                    alert('Please fill in Firm Name, Metro, and Practice Area to generate presentation');
+                    return;
+                }
+                setPresentationGenerated(true);
+                setActiveTab('presentation');
+                setCurrentSlide(0);
+            };
+
+            const calculateROI = () => {
+                const practiceData = practiceAreaData[formData.practiceArea];
+                if (!practiceData) return null;
+
+                const avgCAC = (practiceData.cac[0] + practiceData.cac[1]) / 2;
+                const investment = parseInt(formData.investmentAmount) || 15000;
+                const clientsNeeded = Math.ceil(investment / avgCAC);
+                const potentialROI = ((avgCAC * (clientsNeeded + 2) - investment) / investment * 100).toFixed(0);
+
+                return {
+                    avgCAC,
+                    clientsNeeded,
+                    potentialROI,
+                    breakEvenClients: clientsNeeded
+                };
+            };
+
+            const roi = calculateROI();
+            const metroInfo = metroData[formData.metro] || { dynamic: 'Competitive legal market', angle: 'Strategic positioning drives visibility.' };
+            const practiceInfo = practiceAreaData[formData.practiceArea];
+
+            const slides = [
+                // Slide 1: Title
+                <div className="slide" key="title">
+                    <div className="slide-number">Slide 1 of 8</div>
+                    <h2 style={{fontSize: '3rem', textAlign: 'center', marginTop: '80px'}}>
+                        Premier Profile Placement
+                    </h2>
+                    <h3 style={{textAlign: 'center', color: '#6b7280', fontWeight: '400', marginTop: '20px'}}>
+                        Strategic Visibility Solution for {formData.firmName}
+                    </h3>
+                    <div style={{textAlign: 'center', marginTop: '60px', fontSize: '1.2rem', color: '#9ca3af'}}>
+                        {formData.metro} • {formData.practiceArea}
+                    </div>
+                    <div style={{textAlign: 'center', marginTop: '40px'}}>
+                        <span className="urgency-badge">LIMITED: Only 5 Spots Available</span>
+                    </div>
+                </div>,
+
+                // Slide 2: The Problem
+                <div className="slide" key="problem">
+                    <div className="slide-number">Slide 2 of 8</div>
+                    <h2>The Challenge in {formData.metro}</h2>
+                    
+                    <div className="info-box">
+                        <h3 style={{marginTop: 0}}>Market Dynamics</h3>
+                        <p style={{fontSize: '1.1rem', lineHeight: '1.6'}}>{metroInfo.dynamic}</p>
+                    </div>
+
+                    <h3>The Critical Statistics</h3>
+                    <div className="stat-grid">
+                        <div className="stat-card">
+                            <div className="stat-number">75%</div>
+                            <div className="stat-label">Contact First Few Attorneys</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-number">7M+</div>
+                            <div className="stat-label">Annual Site Visitors</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-number">12-15K</div>
+                            <div className="stat-label">Weekly Searches</div>
+                        </div>
+                    </div>
+
+                    <div className="warning-box" style={{marginTop: '30px'}}>
+                        <strong>The Reality:</strong> When potential clients search for "{formData.practiceArea.toLowerCase()} attorney {formData.metro.toLowerCase()}" on BestLawyers.com, they see dozens of results. Most never scroll past the first few.
+                    </div>
+                </div>,
+
+                // Slide 3: Competitive Landscape
+                <div className="slide" key="competition">
+                    <div className="slide-number">Slide 3 of 8</div>
+                    <h2>Your Competitive Landscape</h2>
+
+                    <div className="competitor-list">
+                        <h3 style={{marginTop: 0}}>Current Market Position</h3>
+                        <div className="competitor-item">
+                            <strong>Your Firm:</strong> {formData.firmName}
+                            <br/>
+                            <span style={{color: '#6b7280'}}>
+                                {formData.numBLRecognitions} Best Lawyers Recognition{formData.numBLRecognitions !== '1' ? 's' : ''}
+                                {formData.hasProfileSuite === 'yes' ? ' • Profile Suite Active' : ' • Basic Listing'}
+                            </span>
+                        </div>
+                        <div className="competitor-item">
+                            <strong>Domain Authority:</strong> {formData.firmDA || '[Your Website]'} vs. BestLawyers.com (DA: 73)
+                            <br/>
+                            <span style={{color: '#6b7280'}}>Higher DA = Better SEO rankings across all search engines</span>
+                        </div>
+                    </div>
+
+                    <div className="warning-box">
+                        <h3 style={{marginTop: 0}}>⚠️ Competitive Threat</h3>
+                        <p style={{fontSize: '1.1rem'}}>
+                            In {formData.metro}, there are likely <strong>20-50+ attorneys</strong> competing for {formData.practiceArea} clients on BestLawyers.com.
+                        </p>
+                        <p style={{fontSize: '1.1rem', marginTop: '15px'}}>
+                            <strong>Without premier positioning, you're competing for attention with everyone else.</strong>
+                        </p>
+                    </div>
+                </div>,
+
+                // Slide 4: The Solution
+                <div className="slide" key="solution">
+                    <div className="slide-number">Slide 4 of 8</div>
+                    <h2>Premier Profile Placement: The Solution</h2>
+
+                    <div className="success-box">
+                        <h3 style={{marginTop: 0}}>What Makes PPP Different?</h3>
+                        <p style={{fontSize: '1.1rem', lineHeight: '1.8'}}>
+                            Premier Profile Placement puts {formData.firmName} <span className="metric-highlight">at the TOP of search results</span> on BestLawyers.com — <strong>above all organic listings</strong>.
+                        </p>
+                    </div>
+
+                    <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '30px'}}>
+                        <div style={{background: '#fee2e2', padding: '20px', borderRadius: '10px'}}>
+                            <h4 style={{color: '#dc2626', marginBottom: '15px'}}>❌ Without Premier Placement</h4>
+                            <ul style={{lineHeight: '1.8', paddingLeft: '20px'}}>
+                                <li>Buried among competitors</li>
+                                <li>Clients scroll past your listing</li>
+                                <li>75% contact others first</li>
+                                <li>Limited visibility advantage</li>
+                            </ul>
+                        </div>
+                        <div style={{background: '#dcfce7', padding: '20px', borderRadius: '10px'}}>
+                            <h4 style={{color: '#16a34a', marginBottom: '15px'}}>✓ With Premier Placement</h4>
+                            <ul style={{lineHeight: '1.8', paddingLeft: '20px'}}>
+                                <li>Top position in search results</li>
+                                <li>First attorney clients see</li>
+                                <li>Capture the 75% who contact first</li>
+                                <li>Maximum visibility advantage</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div className="info-box" style={{marginTop: '30px'}}>
+                        <strong>Strategic Positioning:</strong> {metroInfo.angle}
+                    </div>
+                </div>,
+
+                // Slide 5: ROI Calculator
+                <div className="slide" key="roi">
+                    <div className="slide-number">Slide 5 of 8</div>
+                    <h2>ROI Analysis for {formData.practiceArea}</h2>
+
+                    {roi && (
+                        <>
+                            <div className="roi-calculator">
+                                <h3 style={{color: 'white', textAlign: 'center', marginBottom: '20px'}}>
+                                    Investment Breakdown
+                                </h3>
+                                <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', textAlign: 'center'}}>
+                                    <div>
+                                        <div style={{fontSize: '2rem', fontWeight: '700'}}>
+                                            ${roi.avgCAC.toLocaleString()}
+                                        </div>
+                                        <div style={{opacity: 0.9}}>Avg Client Acquisition Cost</div>
+                                    </div>
+                                    <div>
+                                        <div style={{fontSize: '2rem', fontWeight: '700'}}>
+                                            {roi.breakEvenClients}
+                                        </div>
+                                        <div style={{opacity: 0.9}}>Clients to Break Even</div>
+                                    </div>
+                                    <div>
+                                        <div style={{fontSize: '2rem', fontWeight: '700'}}>
+                                            {roi.potentialROI}%
+                                        </div>
+                                        <div style={{opacity: 0.9}}>Potential ROI</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="success-box" style={{marginTop: '30px'}}>
+                                <h3 style={{marginTop: 0}}>The Math is Simple</h3>
+                                <p style={{fontSize: '1.1rem', lineHeight: '1.8'}}>
+                                    At ${roi.avgCAC.toLocaleString()} average CAC for {formData.practiceArea}, you need just <strong>{roi.breakEvenClients} {roi.breakEvenClients === 1 ? 'client' : 'clients'}</strong> to cover your annual Premier Placement investment.
+                                </p>
+                                <p style={{fontSize: '1.1rem', lineHeight: '1.8', marginTop: '15px'}}>
+                                    Every client after that is <span className="metric-highlight">pure profit multiplier</span>.
+                                </p>
+                            </div>
+
+                            <div className="talk-track" style={{marginTop: '30px'}}>
+                                <strong>Talk Track:</strong> "When you consider that just {roi.breakEvenClients} {roi.breakEvenClients === 1 ? 'client' : 'clients'} covers your investment, and you get 12 months of top positioning plus ongoing SEO benefits from our DA 73 backlinks, the ROI becomes very clear."
+                            </div>
+                        </>
+                    )}
+                </div>,
+
+                // Slide 6: Scarcity & Urgency
+                <div className="slide" key="urgency">
+                    <div className="slide-number">Slide 6 of 8</div>
+                    <h2>Why Timing Matters <span className="urgency-badge">URGENT</span></h2>
+
+                    <div className="warning-box">
+                        <h3 style={{marginTop: 0, color: '#dc2626'}}>⏰ Limited Inventory</h3>
+                        <p style={{fontSize: '1.3rem', fontWeight: '600', marginBottom: '15px'}}>
+                            Maximum 5 attorneys per metro/practice area
+                        </p>
+                        <p style={{fontSize: '1.1rem', lineHeight: '1.8'}}>
+                            We've designed Premier Placement with strict limits to maintain effectiveness. Once 5 positions are claimed in {formData.metro} for {formData.practiceArea}, no additional spots will be available for <strong>12 months</strong>.
+                        </p>
+                    </div>
+
+                    <div className="success-box" style={{marginTop: '30px'}}>
+                        <h3 style={{marginTop: 0}}>✅ Early Adopter Success</h3>
+                        <p style={{fontSize: '1.1rem', lineHeight: '1.8'}}>
+                            Firms that moved quickly have already secured their positions:
+                        </p>
+                        <ul style={{fontSize: '1.1rem', lineHeight: '2', marginTop: '15px', paddingLeft: '30px'}}>
+                            <li><strong>Wilshire Law:</strong> $24,000 investment - secured top position in LA PI market</li>
+                            <li><strong>Weitz & Luxenberg:</strong> $48,000 investment - multiple metro coverage</li>
+                            <li><strong>$125,000+</strong> in early commitments from strategic firms</li>
+                        </ul>
+                    </div>
+
+                    <div className="talk-track" style={{marginTop: '30px'}}>
+                        <strong>Talk Track:</strong> "I'm reaching out to you specifically because I know {formData.firmName} would benefit from this. But I need to be direct: I've had conversations with other {formData.practiceArea} firms in {formData.metro}. Once these 5 spots are claimed, you'd be waiting an entire year while competitors capture that top visibility."
+                    </div>
+                </div>,
+
+                // Slide 7: Objection Handling
+                <div className="slide" key="objections">
+                    <div className="slide-number">Slide 7 of 8</div>
+                    <h2>Addressing Common Questions</h2>
+
+                    <div className="objection-box">
+                        <strong>❓ "We already have Profile Suite. Why do we need this?"</strong>
+                    </div>
+                    <div className="response-box">
+                        <strong>Response:</strong> "Profile Suite enhances your profile page - and you should keep it. Premier Placement is completely different. Think of it like this: Profile Suite is having a nice store, Premier Placement is having that store in the best location in the mall. One improves what people see when they find you, the other ensures they find you first."
+                    </div>
+
+                    <div className="objection-box" style={{marginTop: '20px'}}>
+                        <strong>❓ "How do we track ROI?"</strong>
+                    </div>
+                    <div className="response-box">
+                        <strong>Response:</strong> "Great question. You'll see profile views and click-through metrics in your analytics dashboard. I also recommend adding 'How did you hear about us?' to your intake process. Most firms see measurable impact within 30-60 days. We can also structure a 3-6 month pilot if you want to test results before committing to a full year."
+                    </div>
+
+                    <div className="objection-box" style={{marginTop: '20px'}}>
+                        <strong>❓ "What if all my competitors buy it too?"</strong>
+                    </div>
+                    <div className="response-box">
+                        <strong>Response:</strong> "That's exactly why we limited it to 5 spots. Not all your competitors CAN get it. The question is: do you want to be one of the 5 at the top, or one of the many in standard organic results below?"
+                    </div>
+                </div>,
+
+                // Slide 8: Next Steps
+                <div className="slide" key="nextsteps">
+                    <div className="slide-number">Slide 8 of 8</div>
+                    <h2>Securing Your Position</h2>
+
+                    <div className="success-box">
+                        <h3 style={{marginTop: 0}}>What We've Covered Today</h3>
+                        <ul className="checklist">
+                            <li>7M+ annual visitors searching for attorneys like you</li>
+                            <li>75% of clients contact the first attorneys they see</li>
+                            <li>Premier Placement puts you above all organic results</li>
+                            <li>Just {roi ? roi.breakEvenClients : '1-2'} client{roi && roi.breakEvenClients > 1 ? 's' : ''} covers your investment</li>
+                            <li>Limited to 5 positions in {formData.metro} {formData.practiceArea}</li>
+                            <li>Early adopters already securing their advantage</li>
+                        </ul>
+                    </div>
+
+                    <div className="warning-box" style={{marginTop: '30px'}}>
+                        <h3 style={{marginTop: 0}}>🎯 Decision Time</h3>
+                        <p style={{fontSize: '1.2rem', lineHeight: '1.8'}}>
+                            Based on everything we've discussed — the search volume, the competitive landscape, the limited availability, and the clear ROI for {formData.practiceArea} — does securing a Premier Placement position for {formData.firmName} make sense?
+                        </p>
+                    </div>
+
+                    <div className="talk-track" style={{marginTop: '30px'}}>
+                        <strong>Closing Talk Track:</strong> "I can hold this spot for you while you review internally, but I need to be transparent: I'm having similar conversations with other firms this week. The last thing I want is for you to call me next month and find out all 5 positions are claimed. What questions can I answer to help you move forward?"
+                    </div>
+
+                    <div style={{textAlign: 'center', marginTop: '50px'}}>
+                        <div style={{fontSize: '1.5rem', fontWeight: '700', color: '#1e3c72', marginBottom: '15px'}}>
+                            Ready to Secure Your Position?
+                        </div>
+                        <div style={{fontSize: '1.1rem', color: '#6b7280'}}>
+                            Let's get {formData.firmName} positioned at the top.
+                        </div>
+                    </div>
+                </div>
+            ];
+
+            const renderSetup = () => (
+                <div>
+                    <h3 style={{marginBottom: '20px', fontSize: '1.5rem', color: '#1e3c72'}}>
+                        Generate Custom PPP Presentation
+                    </h3>
+                    <p style={{marginBottom: '30px', color: '#6b7280', fontSize: '1.05rem'}}>
+                        Fill in the prospect details below to generate a fully customized, professional presentation with ROI calculations, competitive analysis, and talk tracks.
+                    </p>
+
+                    <div className="form-grid">
+                        <div className="form-group">
+                            <label>Firm Name *</label>
+                            <input
+                                type="text"
+                                name="firmName"
+                                value={formData.firmName}
+                                onChange={handleInputChange}
+                                placeholder="e.g., Johnson & Associates"
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Metro/Market *</label>
+                            <select name="metro" value={formData.metro} onChange={handleInputChange}>
+                                <option value="">Select Metro</option>
+                                {Object.keys(metroData).map(metro => (
+                                    <option key={metro} value={metro}>{metro}</option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label>Practice Area *</label>
+                            <select name="practiceArea" value={formData.practiceArea} onChange={handleInputChange}>
+                                <option value="">Select Practice Area</option>
+                                {Object.keys(practiceAreaData).map(area => (
+                                    <option key={area} value={area}>{area}</option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label># of Best Lawyers Recognitions</label>
+                            <input
+                                type="number"
+                                name="numBLRecognitions"
+                                value={formData.numBLRecognitions}
+                                onChange={handleInputChange}
+                                placeholder="e.g., 5"
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Has Profile Suite?</label>
+                            <select name="hasProfileSuite" value={formData.hasProfileSuite} onChange={handleInputChange}>
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label>Firm Domain Authority (DA)</label>
+                            <input
+                                type="number"
+                                name="firmDA"
+                                value={formData.firmDA}
+                                onChange={handleInputChange}
+                                placeholder="e.g., 35"
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>PPP Investment Amount</label>
+                            <input
+                                type="number"
+                                name="investmentAmount"
+                                value={formData.investmentAmount}
+                                onChange={handleInputChange}
+                                placeholder="15000"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="action-buttons">
+                        <button className="btn btn-primary" onClick={generatePresentation}>
+                            🚀 Generate Presentation
+                        </button>
+                    </div>
+
+                    {presentationGenerated && (
+                        <div className="success-box" style={{marginTop: '30px'}}>
+                            <strong>✅ Presentation Generated!</strong> Click the "Presentation" tab to view your custom pitch deck.
+                        </div>
+                    )}
+                </div>
+            );
+
+            const renderPresentation = () => {
+                if (!presentationGenerated) {
+                    return (
+                        <div className="info-box">
+                            <p>Please fill out the Setup form and click "Generate Presentation" to create your custom pitch deck.</p>
+                        </div>
+                    );
+                }
+
+                return (
+                    <div className="presentation-preview">
+                        {slides[currentSlide]}
+
+                        <div className="slide-nav">
+                            {slides.map((_, idx) => (
+                                <div
+                                    key={idx}
+                                    className={`slide-dot ${currentSlide === idx ? 'active' : ''}`}
+                                    onClick={() => setCurrentSlide(idx)}
+                                />
+                            ))}
+                        </div>
+
+                        <div className="action-buttons" style={{justifyContent: 'center'}}>
+                            <button
+                                className="btn btn-primary"
+                                onClick={() => setCurrentSlide(Math.max(0, currentSlide - 1))}
+                                disabled={currentSlide === 0}
+                            >
+                                ← Previous
+                            </button>
+                            <button
+                                className="btn btn-primary"
+                                onClick={() => setCurrentSlide(Math.min(slides.length - 1, currentSlide + 1))}
+                                disabled={currentSlide === slides.length - 1}
+                            >
+                                Next →
+                            </button>
+                        </div>
+
+                        <div className="action-buttons" style={{justifyContent: 'center', marginTop: '20px'}}>
+                            <button className="btn btn-success" onClick={() => window.print()}>
+                                📄 Print/Save as PDF
+                            </button>
+                            <button className="btn btn-warning" onClick={() => {
+                                const shareableLink = window.location.href;
+                                navigator.clipboard.writeText(shareableLink);
+                                alert('Shareable link copied to clipboard!');
+                            }}>
+                                🔗 Copy Shareable Link
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+
+            const renderCallGuide = () => (
+                <div>
+                    <h3 style={{marginBottom: '20px', fontSize: '1.5rem', color: '#1e3c72'}}>
+                        Real-Time Call Guide
+                    </h3>
+
+                    <div className="info-box">
+                        <h4>Pre-Call Checklist ✓</h4>
+                        <ul className="checklist">
+                            <li>Firm info entered in Setup tab</li>
+                            <li>Presentation generated and reviewed</li>
+                            <li>Practice area CAC memorized: ${practiceInfo ? practiceInfo.cac.join('-$') : 'N/A'}</li>
+                            <li>Screen share tested and ready</li>
+                            <li>CRM open for note-taking</li>
+                        </ul>
+                    </div>
+
+                    <div className="talk-track" style={{marginTop: '30px'}}>
+                        <h4 style={{marginTop: 0}}>Opening (30 seconds)</h4>
+                        <p style={{fontSize: '1.05rem', lineHeight: '1.8'}}>
+                            "Thanks for taking the time to speak with me today. I wanted to share an exciting new opportunity we've launched called Premier Profile Placement. This is completely different from Profile Suite - it's about premium positioning in search results on BestLawyers.com. Based on what I know about {formData.firmName || 'your firm'} in {formData.metro || '[metro]'}, I think you're perfectly positioned to benefit. Does that sound interesting?"
+                        </p>
+                    </div>
+
+                    <div className="talk-track" style={{marginTop: '20px'}}>
+                        <h4 style={{marginTop: 0}}>Problem Exposure (2 minutes)</h4>
+                        <p style={{fontSize: '1.05rem', lineHeight: '1.8'}}>
+                            "Let me show you something. [Share screen - show search results] When potential clients search for {formData.practiceArea || '[practice area]'} attorney in {formData.metro || '[metro]'} on our site, they see dozens of results. Here's what the research shows: 75% of clients contact one of the first few attorneys they see. Right now, {formData.firmName || 'your firm'} appears somewhere in this list with everyone else. With Premium Profile Placement, you'd appear above all organic results."
+                        </p>
+                    </div>
+
+                    <div className="talk-track" style={{marginTop: '20px'}}>
+                        <h4 style={{marginTop: 0}}>Value Proposition (3 minutes)</h4>
+                        <p style={{fontSize: '1.05rem', lineHeight: '1.8'}}>
+                            "Let me explain what this means practically. BestLawyers.com receives 7 million annual visitors, with 12-15,000 searches every week. These aren't casual browsers - they're people specifically looking for {formData.practiceArea || 'attorneys in your practice area'}. [Show ROI slide] At your typical client acquisition cost of ${practiceInfo ? `${practiceInfo.cac[0].toLocaleString()}-$${practiceInfo.cac[1].toLocaleString()}` : 'X'}, you need just {roi ? roi.breakEvenClients : '1-2'} client{roi && roi.breakEvenClients > 1 ? 's' : ''} to cover your investment. After that, it's pure profit multiplier."
+                        </p>
+                    </div>
+
+                    <div className="talk-track" style={{marginTop: '20px'}}>
+                        <h4 style={{marginTop: 0}}>Urgency Creation (2 minutes)</h4>
+                        <p style={{fontSize: '1.05rem', lineHeight: '1.8'}}>
+                            "Here's why timing matters: We're limiting this to 5 attorneys per metro and practice area to maintain effectiveness. We've already secured $125,000 in commitments from firms like Wilshire Law and Weitz & Luxenberg - they understood the first-mover advantage. I'm reaching out to you specifically, but I need to be direct: once these 5 spots are claimed in {formData.metro || '[metro]'} {formData.practiceArea || '[practice area]'}, we won't be able to add anyone for 12 months."
+                        </p>
+                    </div>
+
+                    <div className="talk-track" style={{marginTop: '20px'}}>
+                        <h4 style={{marginTop: 0}}>The Close (1 minute)</h4>
+                        <p style={{fontSize: '1.05rem', lineHeight: '1.8'}}>
+                            "Based on what I've shown you - the search volume, the competitive landscape, the clear ROI, and the limited availability - does securing a Premier Placement spot for {formData.firmName || 'your firm'} make sense?"
+                        </p>
+                        <p style={{fontSize: '1.05rem', lineHeight: '1.8', marginTop: '15px', fontStyle: 'normal'}}>
+                            [If hesitant]: "What concerns can I address to help you make the right decision?"
+                        </p>
+                    </div>
+                </div>
+            );
+
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1>PPP Pitch Command Center</h1>
+                        <p>Generate perfect presentations, every single time</p>
+                    </div>
+
+                    <div className="main-card">
+                        <div className="card-header">
+                            <h2>Interactive Presentation Builder</h2>
+                            <p>Professional, data-driven pitch decks in 60 seconds</p>
+                        </div>
+
+                        <div className="card-body">
+                            <div className="tabs">
+                                <button
+                                    className={`tab ${activeTab === 'setup' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('setup')}
+                                >
+                                    🎯 Setup
+                                </button>
+                                <button
+                                    className={`tab ${activeTab === 'presentation' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('presentation')}
+                                >
+                                    📊 Presentation
+                                </button>
+                                <button
+                                    className={`tab ${activeTab === 'callguide' ? 'active' : ''}`}
+                                    onClick={() => setActiveTab('callguide')}
+                                >
+                                    📞 Call Guide
+                                </button>
+                            </div>
+
+                            {activeTab === 'setup' && renderSetup()}
+                            {activeTab === 'presentation' && renderPresentation()}
+                            {activeTab === 'callguide' && renderCallGuide()}
+                        </div>
+                    </div>
+
+                    <div style={{textAlign: 'center', color: 'white', marginTop: '30px', fontSize: '0.9rem'}}>
+                        <p>Built for Best Lawyers Sales Excellence • Version 1.0</p>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<PPPCommandCenter />, document.getElementById('root'));
+    </script>
+</body>
+</html>
